@@ -1,0 +1,188 @@
+html, body{
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    position: relative;
+}
+
+@media screen and (min-width: 1280px){
+    /* HEADER */
+    header{
+        position: fixed; z-index: 77; top: 0; left: 0; width: 100%; padding: 45px 0 60px;
+        background-color: transparent; transition: 0.25s ease-in;
+    }
+    header:hover{background-color: #fff;}
+    header button:hover{cursor: pointer;}
+    header > div{
+        position: relative; max-width: 89.5%; margin: 0 auto;
+    }
+    header div h1{
+        position: absolute; left: 0; top: 0;
+        width: 15%; max-width: 260px; padding-right: 1.5%;
+    }
+    header div h1 a{display: block;}
+    header div h1 a img{width: 100%;}
+    header div nav{position: relative; width: 100%; text-align: center;}
+    header div nav ul{max-width: 75%; margin: 0 auto;}
+    header div nav ul > li{position: relative; display: inline-block;}
+    header div nav ul > li:not(:first-of-type){margin-left: 4%;}
+    header div nav ul > li > button{
+        height: 45px; box-sizing: border-box; border-bottom: 2px solid rgba(255,255,255,0);
+        transition: 0.2s ease-in;
+    }
+    header div nav ul > li > button:hover,
+    header div nav ul > li > button.active{
+        border-bottom: 2px solid var(--GS07);
+    }
+    header div nav ul > li ol{
+        display: none; position: absolute;
+        width: 330px; top:45px; padding: 25px 15px 20px;
+        text-align: left; background-color: var(--GS01);
+    }
+    header div nav ul > li > button.active+ol{
+        display: block;
+    }
+    header div nav ul > li ol li.onlyMO{display: none;}
+    header div nav ul > li ol li:not(li.onlyMO){margin-top: 25px;}
+    header div nav ul > li ol li:not(:last-of-type) a{color: var(--GS04); transition: 0.15s ease-in;}
+    header div nav ul > li ol li:not(:last-of-type) a:hover,
+    header div nav ul > li ol li:not(:last-of-type) a.active{color: var(--GS07);}
+    /*
+    ? background-image hover 시, opacity 0.5로 변환되는데
+    ? a 텍스트가 같이 0.5로 변환되어 bg-img를 after로 나눔에도 효과 없움 ..
+    */
+    header div nav ul > li ol li:last-of-type a{
+        position: relative; display: flex; align-items: center; justify-content: center;
+        width: 100%; height: 250px; letter-spacing: 2px;
+    }
+    header div nav ul > li ol li:last-of-type a::before{
+        width: 100%; height: 100%; content: "";
+        background: no-repeat center / 100%;
+        position: absolute; top: 0; left: 0; z-index: 0;
+        transition: 0.05s ease-in;
+    }
+    header div nav ul > li:nth-child(1) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_shopAll.png");}
+    header div nav ul > li:nth-child(2) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_home.png");}
+    header div nav ul > li:nth-child(3) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_food.png");}
+    header div nav ul > li:nth-child(4) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_toysGames.png");}
+    header div nav ul > li:nth-child(5) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_artsCrafts.png");}
+    header div nav ul > li:nth-child(6) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_partyGifts.png");}
+    header div nav ul > li:nth-child(7) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_schoolOffice.png");}
+    header div nav ul > li ol li:last-of-type:hover a::before{opacity: 0.5; background-size: 110%;}
+    header div nav ul > li ol li.onlyMO{display: none;}
+
+    header nav+div{
+        position: absolute; right: 0; top: 0; padding-top: 10px;
+        width: 13%;
+    }
+    header nav+div div{max-width: 54%;}
+    header nav+div div,
+    header nav+div a,
+    header nav+div button{
+        display: inline-block;
+    }
+    header nav+div a,
+    header nav+div button{
+        /* 
+        ? div로 한번 더 묶여있는 구조에서 반응형으로 사이즈 조절하려면 어떤 방법이 좋을 지..
+        ? 퍼센티지 계산이 div>div 기준으로 잡히는 문제 ,,
+        ? nav+div div a와 nav+div button으로 나눠서 계산하는 방법밖에 없는지 .
+        */
+        vertical-align: middle; text-indent: -9999px;
+        /*width: 13%; min-width: 25px;*/ height: 30px;
+        background: no-repeat center / contain;
+    }
+    header nav+div div a,
+    header nav+div div button{width: 25%; min-width: 25px;}
+    header nav+div button{width: 13%; min-width: 25px;}
+    header nav+div a:not(:first-of-type),
+    header nav+div button{margin-left: 20px;}
+    header nav+div div a:nth-child(1){background-image: url("../images/ico_map.svg");}
+    header nav+div div button{background-image: url("/images/ico_search.svg");}
+    header nav+div div a:nth-child(3){background-image: url("/images/ico_my.svg");}
+    header nav+div > button:nth-of-type(1){background-image: url("/images/ico_heart.svg");}
+    header nav+div > button:nth-of-type(1).active{background-image: url("/images/ico_heart_hover.svg");}
+    header nav+div button:nth-of-type(2){background-image: url("/images/ico_bag.svg");}
+    header nav+div button:nth-of-type(2).active{background-image: url("/images/ico_bag_hover.svg");}
+    header nav+div button.mui{display: none;}
+
+
+    /* FOOTER */
+    footer{
+        background-color: var(--IV01);
+        margin-top: 110px; padding: 105px 100px;
+    }
+    footer > *{float: left; text-align: left;}
+    footer > div:nth-child(1){width: 42.5%; display: flex;}
+    footer ul{width: 21.5%; margin-left: 11.5%; min-width: 265px;}
+    footer ul+div{width: 19.5%; margin-left: 5%;}
+    footer div div:nth-child(1){width: 35.5%; text-align: center;}
+    footer div div:nth-child(2){width: 51%; margin-left: 13.5%;}
+    footer div div h2{width: 100%; margin-bottom: 25px;}
+    footer div div h2 img{max-width: 260px;}
+    footer div div a{display: inline-block; width: 11.5%;}
+    footer div div a img{max-width: 30px;}
+    footer div div a:not(:first-of-type){margin-left: 20px;}
+    footer div div h3{margin-bottom: 30px;}
+    footer div div p{margin-bottom: 105px;}
+    footer ul > li{display: inline-block;}
+    footer ul > li:first-of-type{margin-right: 27.5%; margin-bottom: 30px;}
+    footer ul > li ol li:first-of-type{margin-top: 30px;}
+    footer ul > li ol li:not(:first-of-type){margin-top: 20px;}
+    footer ul > li ol li a{display: block;}
+    footer ul+div h3{margin-bottom: 30px;}
+    footer ul+div p{margin-bottom: 60px;}
+    footer ul+div form{position: relative;}
+    footer ul+div form input{
+        width: 100%; height: 50px;
+        padding-right: 15%; background-color: transparent;
+        border: 0; border-bottom: 2px solid #000; box-sizing: border-box; outline: none;
+    }
+    footer ul+div form input::placeholder{
+        font-family: "inter-variable"; font-size: 16px; color: #000;
+    }
+    footer ul+div form button{
+        position: absolute; top: 0; right: 0;
+        width: 50px; height: 50px; text-indent: -9999px;
+        background: url("/images/ico_enter.svg") no-repeat right / 40%;
+    }
+    footer ul+div form p{
+        display: none; margin-top: 10px;
+        text-align: right; font-size: 12px; line-height: 16px;
+    }
+
+    /* FNB - searchBar */
+    div#searchFullPanel{
+        width: 100%; height: 100%;
+        position: fixed; z-index: 7777; top: 0; left: 0;
+        display: none; justify-content: center; align-items: center;
+        background-color: var(--GS01);
+    }
+    div#searchFullPanel button.btnClose{
+        width: 25px; height: 25px;
+        position: absolute; right: 50px; top: 50px; text-indent: -9999px;
+        background: url("/images/ico_close.svg") no-repeat center / contain;
+    }
+    div#searchFullPanel button.btnClose:hover{cursor: pointer;}
+    div#searchFullPanel input{
+        width: 550px; height: 80px;
+        border: 0; border-bottom: 2px solid var(--GS07); box-sizing: border-box; outline: none;
+        background: url("/images/ico_enter.svg") no-repeat right center / 30px;
+    }
+    div#searchFullPanel input::placeholder{color: var(--GS07);}
+
+    /* popUp - delete */
+    div#itemDelPopup{
+        position: none; z-index: 777; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        width: 600px; padding: 80px 0;
+        border-radius: 20px; background-color: var(--GS01);
+    }
+    div#itemDelPopup button.btnClose{
+        width: 25px; height: 25px;
+        background: url("/images/ico_close.svg") no-repeat center / contain;
+    }
+    div#itemDelPopup button.btnClose:hover{cursor: pointer;}
+
+
+
+    /* cart > 합계 쪽에 min-heiht ^^ */
+}

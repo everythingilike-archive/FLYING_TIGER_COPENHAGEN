@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_2" data-name="레이어 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27.18 28.66">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: 2.5px;
+      }
+    </style>
+  </defs>
+  <g id="_레이어_1-2" data-name="레이어 1">
+    <g>
+      <path class="cls-1" d="M25.93,0v15.41c0,3.53-2.86,6.4-6.4,6.4H2.62"/>
+      <polygon points="3.19 21.74 8.52 16.41 6.92 14.82 1.6 20.14 0 21.74 0 21.74 6.92 28.66 8.52 27.07 3.19 21.74"/>
+    </g>
+  </g>
+</svg>

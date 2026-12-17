@@ -1,0 +1,250 @@
+@media screen and (min-width: 1280px){
+    /* index */
+    main > img{display: block; width: 100%;}
+
+    /* ! slider 쓰기 전 임시 셋팅 */
+    /* main ul.tickerSlider{overflow: hidden;}
+    main ul.tickerSlider li{white-space: nowrap; padding: 70px 0;}
+    main ul.tickerSlider li a{color: var(--BS01); padding: 0 70px;}
+    main ul.tickerSlider b{color: var(--BS01);} */
+
+    main ol:first-of-type{width: 100%; display: flex; flex-wrap: wrap;}
+    main ol:first-of-type li{
+        position: relative;
+        background-color: var(--GS07); overflow: hidden;
+    }
+    main ol:first-of-type li:nth-of-type(1),
+    main ol:first-of-type li:nth-of-type(2){flex: 1 0 50%;}
+    main ol:first-of-type li:nth-of-type(3),
+    main ol:first-of-type li:nth-of-type(4),
+    main ol:first-of-type li:nth-of-type(5){flex: 1 0 33.3%;}
+    main ol:first-of-type li a{
+        display: block; position: relative; z-index: 7;
+        padding: 440px 0 40px 40px;
+        color: var(--GS01);}
+    main ol:first-of-type li a::before{
+        content: ""; position: absolute; inset: 0; z-index: -7;
+        background: no-repeat center / cover;
+        opacity: 0.7; transition: 0.2s ease-in;}
+    main ol:first-of-type li:hover a::before{opacity: 0.9;}
+    main ol:first-of-type li:nth-of-type(1) a::before{background-image: url("../images/bg_categoryList_newIn.jpg");}
+    main ol:first-of-type li:nth-of-type(2) a::before{background-image: url("../images/bg_categoryList_sweets.jpg");}
+    main ol:first-of-type li:nth-of-type(3) a::before{background-image: url("../images/bg_categoryList_guide.jpg");}
+    main ol:first-of-type li:nth-of-type(4) a::before{background-image: url("../images/bg_categoryList_DIY.jpg");}
+    main ol:first-of-type li:nth-of-type(5) a::before{background-image: url("../images/bg_categoryList_sale.jpg");}
+
+    /* slider 쓰기 전 임시 셋팅 */
+    main section{width: 100%; padding-top: var(--spY110);}
+    main section h2{width: 89.5%; margin: 0 auto; position: relative;}
+    main section h2 a{
+        display: block; position: absolute; right: 0; bottom: 0;
+    }
+    main section h2 a:hover{text-decoration: underline;}
+    main section ul.indexCarousel{
+        padding: var(--spY45) 0 0 5.25%;
+        overflow: hidden; white-space: nowrap;}
+    main section ul.indexCarousel li{position: relative; display: inline-block; width: 560px; vertical-align: top;}
+    main section ul.indexCarousel li:not(:first-of-type){margin-left: 15px;}
+    main section ul.indexCarousel li a{display: block; width: 100%;}
+    main section ul.indexCarousel li a img{width: 100%; max-width: 560px; padding: 140px 0; background-color: var(--GS06);}
+    main section ul.indexCarousel li a b,
+    main section ul.indexCarousel li a strong{display: block; padding-top: 10px;}
+    main section ul.indexCarousel li input{display: none; position: absolute; width: 100%; left: 0; bottom: 0;}
+    main section ul.indexCarousel li:hover input{display: block; transition-duration: 0.25s; transition-timing-function: ease-in-out;}
+    main section ul.indexCarousel li:hover a b,
+    main section ul.indexCarousel li:hover a strong{color: var(--GS01);}
+    main section ul.indexCarousel li:hover input:hover{cursor: pointer;}
+
+    main ol.slotBanner{
+        width: 89.5%; margin: 110px auto 0;
+        display: flex; justify-content: space-between;
+    }
+    main ol.slotBanner li{
+        width: 42.5%; padding: 105px 50px;
+    }
+    main ol.slotBanner li:first-of-type{
+        background: url("../images/bg_themeBanner_1.jpg") no-repeat right / contain var(--GS06);
+    }
+    main ol.slotBanner li:last-of-type{
+        background: url("../images/bg_themeBanner_2.jpg") no-repeat right / contain var(--GS06);
+    }
+    /* 
+    ! a가 p의 우측에 맞춰져야 하는 문제
+    */
+    main ol.slotBanner li p{max-width: 380px;}
+    main ol.slotBanner li a{
+        display: block; width: 200px; margin-top: 30px;
+        text-align: center; line-height: 50px;
+    }
+
+    main ol+section h2{
+        padding: 130px 0 130px 19%;
+        background: url('../images/bg_themeBanner_3.webp') no-repeat center right 25% var(--GS06);
+    }
+    main ol+section h2 small{display: block; padding-top: 10px;}
+
+    main div.snsContents{
+        margin-top: 100px; background-color: var(--IV01);
+        padding: 100px 0; text-align: center;
+    }
+    main div.snsContents h2{margin-bottom: 40px;}
+    main div.snsContents p{margin-bottom: 20px;}
+    main div.snsContents ul.tickerSlider{margin-top: 55px;}
+    main div.snsContents ul.tickerSlider li{padding: 0;}
+    main div.snsContents ul.tickerSlider li img{width: 100%; max-width: 1440px;}
+}
+
+/* page */
+section.productListContainer h2{text-align: center; padding-top: 155px;}
+section.productListContainer > ul{width: 89.5%; margin: 80px auto 0;}
+section.productListContainer > ul li{width: 24.5%;}
+section.productListContainer > ul li:not(:nth-child(4n+1)){margin-left: 0.6%;}
+section.productListContainer > ul li{position: relative; display: inline-block; width: 415px; vertical-align: top;}
+section.productListContainer > ul li button{
+    position: absolute; top: 35px; right: 25px;
+    width: 34px; height: 30px; text-indent: -9999px;
+    background: url("/images/ico_heart.svg") no-repeat;
+}
+section.productListContainer > ul li button:hover{cursor: pointer;}
+section.productListContainer > ul li button:active{background-image: url("/images/ico_heart_checked.svg");}
+section.productListContainer > ul li em{position: absolute; top: 10px; left: 0; width: 415px; letter-spacing: 2px; white-space: nowrap; overflow: hidden;}
+section.productListContainer > ul li a{display: block; width: 100%;}
+section.productListContainer > ul li a img{width: 100%; max-width: 415px; padding: 102.5px 0; background-color: var(--GS06);}
+section.productListContainer > ul li a b,
+section.productListContainer > ul li a strong{display: block; padding-top: 5px;}
+section.productListContainer > ul li a strong s{padding-right: 5px; color: var(--GS05);}
+section.productListContainer > ul li a b{padding-top: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+section.productListContainer > ul li input{display: none; position: absolute; width: 100%; border-radius: 25px; left: 0; bottom: 0;}
+section.productListContainer > div.pager{position: relative; width: 815px; margin: 80px auto 0; vertical-align: middle;}
+section.productListContainer > div.pager > a{position: absolute; top: 0; text-indent: -9999px; width: 40px; height: 40px;}
+section.productListContainer > div.pager > a:first-of-type{
+    background: url("/images/ico_before.svg") no-repeat; left: 0;
+}
+section.productListContainer > div.pager > a:last-of-type{
+    background: url("/images/ico_next.svg") no-repeat; right: 0;
+}
+section.productListContainer > div.pager ol{width: 550px; padding: 0 132px; display: flex; justify-content: space-between;}
+section.productListContainer > div.pager ol li a{display: block; color: var(--GS04); transition-duration: 0.15s;}
+section.productListContainer > div.pager ol li a:hover,
+section.productListContainer > div.pager ol li a:active,
+section.productListContainer > div.pager ol li a.active{color: var(--GS07);}
+section.productListContainer > ul li:hover input{display: block;}
+section.productListContainer > ul li:hover b,
+section.productListContainer > ul li:hover strong{color: var(--GS01);}
+
+section.productDetailContainer{width: 1720px; margin: 0 auto; padding-top: 190px;}
+section.productDetailContainer ul.detailCarousel{float: left; width: 55%;}
+section.productDetailContainer ul.detailCarousel li{width: 945px; display: inline-block;}
+section.productDetailContainer ul.detailCarousel li img{width: 100%; max-width: 945px;}
+section.productDetailContainer > div:nth-of-type(1){float: left; width: 40.5%; margin-left: 4.5%;}
+section.productDetailContainer:after{content: ''; display: block; clear: both;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1){position: relative;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) button{
+    position: absolute; top: 0; right: 0; text-indent: -9999px;
+    width: 30px; height: 28px; background: url("/images/ico_heart.svg") no-repeat;
+}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) button:active{background-image: url("/images/ico_heart_checked.svg");}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) h2{max-width: 615px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) strong{padding-top: 15px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) strong s{padding-right: 15px; color: var(--GS04);}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) div.btnSoldout{margin-top: 40px; border-radius: 25px; text-align: center; line-height: 45px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) span{display: flex; justify-content: space-between; padding-top: 40px; width: 140px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) span input[type='button']{
+    width: 40px; height: 40px; text-indent: -9999px; background-color: transparent; border: 0;
+}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) span input[type='button']:first-of-type{
+    background: url("/images/ico_circlePlus.svg") no-repeat;
+}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) span input[type='button']:last-of-type{
+    background: url("/images/ico_circleMinus.svg") no-repeat;
+}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) span input[type='number']{border: 0; width: 60px; height: 40px; font-size: 16px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) > input{width: 520px; border-radius: 25px; float: right;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) ol{clear: both; padding-top: 50px; display: flex; flex-wrap: wrap; justify-content: space-between;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) ol li{display: inline-block; width: 160px; height: 160px; margin-bottom: 20px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) ol li.active{border: 1px solid var(--GS07); box-sizing: border-box;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) ol li a{width: 100%; display: block;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) ol li a em{letter-spacing: 1px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(1) ol li a img{width: 100%; max-width: 160px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2){margin-top: 50px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) button{padding: 0; background-color: transparent; border: 0;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) button:hover,
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) button:active{text-decoration: underline; cursor: pointer;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) button:nth-of-type(2){margin-left: 40px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul{margin-top: 30px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li p{font-size: 18px; line-height: 26px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li p:not(:first-of-type){margin-top: 25px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li table{margin-top: 30px; width: 100%;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li table caption{display: none;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li table tbody tr{height: 40px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li table tbody tr > *{border: 1px solid var(--GS04); vertical-align: middle; color: var(--GS04);}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li table tbody tr th{width: 235px; text-align: center; background-color: var(--IV01);}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li table tbody tr td{width: 460px; padding-left: 25px;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li table tbody tr td a{transition-duration: 1.5s; transition-timing-function: ease-in;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li table tbody tr td a:hover{text-decoration: underline;}
+section.productDetailContainer > div:nth-of-type(1) > div:nth-of-type(2) ul li ol li:not(:nth-of-type(1)){margin-top: 30px;}
+section.productDetailContainer > div#reccProducts{clear: both; width: 1470px; margin: 0 auto; padding-top: 100px;}
+section.productDetailContainer > div#reccProducts h3{text-align: center; margin-bottom: 40px;}
+section.productDetailContainer > div#reccProducts div{float: left;}
+section.productDetailContainer > div#reccProducts div:not(:last-of-type){
+    width: 527px;
+    background: url("/images/ico_plus.svg") no-repeat right 40px center / 30px;
+}
+section.productDetailContainer > div#reccProducts div:last-of-type{width: 415px;}
+section.productDetailContainer > div#reccProducts div div{position: relative;}
+section.productDetailContainer > div#reccProducts div div button{
+    position: absolute; top: 25px; right: 25px;
+    width: 32px; height: 30px; text-indent: -9999px;
+    background: url("/images/ico_heart.svg") no-repeat;
+}
+section.productDetailContainer > div#reccProducts div div button:active{background-image: url("/images/ico_heart_checked.svg");}
+section.productDetailContainer > div#reccProducts div div label{
+    width: 415px; padding-top: 15px;
+}
+section.productDetailContainer > div#reccProducts div div label img{width: 100%; max-width: 415px; padding: 102.5px 0; background-color: var(--GS06);}
+section.productDetailContainer > div#reccProducts div div label strong{display: block; padding-top: 5px;}
+section.productDetailContainer > div#reccProducts p{clear: both; padding-top: 40px; text-align: center;}
+section.productDetailContainer > div#reccProducts p strong{padding-left: 20px;}
+section.productDetailContainer > div#reccProducts p strong::before{content: '€';}
+section.productDetailContainer > div#reccProducts input{display: block; width: 520px; border-radius: 25px; margin: 20px auto 0;}
+
+section.signInContainer{max-width: 680px; margin: 0 auto; text-align: center;}
+section.signInContainer h2{padding-top: var(--spY300);}
+section.signInContainer p{margin-top: 40px;}
+section.signInContainer form{max-width: 370px; margin: 100px auto 0; text-align: left;}
+section.signInContainer form ul li{
+    position: relative; display: flex; align-items: center;
+    height: 50px; border: 1px solid var(--GS04); box-sizing: border-box; border-radius: 25px;}
+section.signInContainer form ul{margin-bottom: 60px;}
+section.signInContainer form ul li:not(:first-of-type){margin-top: 30px;}
+section.signInContainer form ul li mark{
+    display: none; position: absolute; left: 30px; top: 15px;
+    background-color: transparent; font-style: normal;}
+section.signInContainer form ul li label{padding: 0 10px 0 30px; margin: 0; color: var(--GS04); cursor: pointer;}
+section.signInContainer form input[type="submit"]{width: 370px; border-radius: 25px; cursor: pointer;}
+section.signInContainer form input:not([type="submit"]){padding: 0 30px 0 10px; border:none;}
+section.signInContainer form input:not([type="submit"]):focus{outline: none; border-left: 1px solid var(--GS07);}
+section.signInContainer form ul li,
+section.signInContainer form ul li label{transition-duration: 0.15s; transition-timing-function: ease-in;}
+section.signInContainer form ul li:hover,
+section.signInContainer form ul li:focus{border-color: var(--GS07);}
+section.signInContainer form ul li:hover label,
+section.signInContainer form ul li:focus label{color: var(--GS07);}
+section.signInContainer form div.btnBottomPerm >*:not(:last-child){margin-bottom: 20px;}
+section.signInContainer form div.btnBottomPerm a{max-width: 370px; margin: 0 auto; text-align: center; line-height: 50px; border: 1px solid var(--GS07); border-radius: 25px;}
+
+section.myAccountContainer div.orderStatusBar{position: relative; margin-top: 60px; max-width: 755px;}
+section.myAccountContainer div.orderStatusBar ol{z-index: 7; width: 100%; position: absolute; top: -12px; display: flex; justify-content: space-around;}
+section.myAccountContainer div.orderStatusBar ul{z-index: 7; width: 100%; margin-top: 25px; display: flex; justify-content: space-around; align-items: center;}
+section.myAccountContainer div.orderStatusBar ol li,
+section.myAccountContainer div.orderStatusBar ul li{display: inline-block;}
+section.myAccountContainer div.orderStatusBar ol li img{max-width: 30px; width: 100%;}
+section.myAccountContainer div.orderStatusBar ul li:nth-child(1) img{width: 50px;}
+section.myAccountContainer div.orderStatusBar ul li:nth-child(2) img{width: 70px;}
+section.myAccountContainer div.orderStatusBar ul li:nth-child(3) img{width: 65px;}
+section.myAccountContainer div.orderStatusBar .statusBarBg{
+    position: relative; height: 7px; width: 100%;
+    border-radius: 3.5px; background-color: var(--PP01);}
+section.myAccountContainer div.orderStatusBar .statusBarBg .statusBarIndicator{
+    position: absolute; left: 0; top: 0; height: 7px; width: 33%;
+    border-radius: 3.5px; background-color: var(--PP05);}

@@ -1,0 +1,178 @@
+:root{
+    --GS01: #fff;
+    --GS02: #ececec;
+    --GS03: #dadada;
+    --GS04: #6d6d6d;
+    --GS05: #636363;
+    --GS06: #f5f5f5;
+    --GS07: #000;
+
+    --IV01: #F5F0E1;
+    --IV02: #EDE8DA;
+    --IV03: #D9D4C7;
+    --IV04: #6E6B65;
+    --IV05: #63615B;
+
+    --PP01: #FBECFF;
+    --PP02: #EADDED;
+    --PP03: #D5CAD9;
+    --PP04: #6C666E;
+    --PP05: #625C63;
+
+    --BS01: #6CC1FF;
+    --BS02: #666A6E;
+    --BS03: #5C6163;
+
+    --ES01: #FF0000;
+    --ES02: #BA2320;
+    --ES03: #60739C;
+    --ES04: #D26336;
+    --ES05: #7C3289;
+
+    --spX5: 5px;
+    --spX10: 10px;
+    --spX15: 15px;
+    --spX20: 20px;
+    --spX25: 25px;
+    --spX30: 30px;
+    --spX40: 40px;
+    --spX45: 45px;
+    --spX50: 50px;
+    --spX55: 55px;
+    --spX60: 60px;
+
+    --spY10: 10px;
+    --spY15: 15px;
+    --spY20: 20px;
+    --spY25: 25px;
+    --spY30: 30px;
+    --spY35: 35px;
+    --spY40: 40px;
+    --spY45: 45px;
+    --spY50: 50px;
+    --spY55: 55px;
+    --spY60: 60px;
+    --spY80: 80px;
+    --spY85: 85px;
+    --spY90: 90px;
+    --spY100:100px;
+    --spY110:110px;
+    --spY150:150px;
+    --spY230:230px;
+    --spY300:300px;
+
+}
+
+/* font-family */
+[class^='bri']{font-family: "Bricolage Grotesque";}
+[class^='int']{font-family: "inter-variable";}
+[class^='neu']{font-family: "Neuzeit Grotesk";}
+
+/* 'int & neu' - weight */
+[class*="LI"]{font-weight: 300;}
+[class*="RE"]{font-weight: 400;}
+[class*="ME"]{font-weight: 500;}
+[class*="SB"]{font-weight: 600;}
+[class*="BO"]{font-weight: 700;}
+[class*="EB"]{font-weight: 900;}
+/*
+* 4nn = lineHeight - fontSize = 4
+* 6nn = lineHeight - fontSize = 6
+*/
+[class$='414']{font-size: 14px; line-height: 18px;}
+[class$='416']{font-size: 16px; line-height: 20px;}
+[class$='616']{font-size: 16px; line-height: 22px;}
+[class$='418']{font-size: 18px; line-height: 22px;}
+[class$='420']{font-size: 20px; line-height: 24px;}
+[class$='620']{font-size: 20px; line-height: 26px;}
+[class$='624']{font-size: 24px; line-height: 30px;}
+[class$='426']{font-size: 26px; line-height: 30px;}
+[class$='628']{font-size: 28px; line-height: 34px;}
+[class$='430']{font-size: 30px; line-height: 34px;}
+[class$='630']{font-size: 30px; line-height: 36px;}
+[class$='432']{font-size: 32px; line-height: 36px;}
+[class$='434']{font-size: 34px; line-height: 38px;}
+[class$='436']{font-size: 36px; line-height: 40px;}
+[class$='440']{font-size: 40px; line-height: 44px;}
+[class$='442']{font-size: 42px; line-height: 46px;}
+[class$='660']{font-size: 60px; line-height: 66px;}
+
+
+/* 'bri' - weight & size & line-height */
+.briBEB066{font-weight: 800; font-size: 66px; line-height: 80px;}
+.briBEB170{font-weight: 800; font-size: 170px; line-height: 170px;}
+
+/* btn */
+.btnBlack{
+    height: 50px;
+    color: var(--GS01); font-family: "inter-variable"; letter-spacing: 2.5px;
+    background-color: var(--GS07);
+    border: 1px solid var(--GS07); box-sizing: border-box; border-radius: 25px;
+    transition: all 0.15s ease-in;
+}
+.btnBlack:hover{
+    background-color: transparent; border-width: 1px;
+    color: var(--GS07);
+}
+.btnWhite{
+    height: 50px;
+    color: var(--GS07); font-family: "inter-variable"; letter-spacing: 2.5px;
+    background-color: transparent;
+    border: 1px solid var(--GS07); box-sizing: border-box; border-radius: 25px;
+    transition: all 0.15s ease-in;
+}
+.btnBack{
+    font-family: "inter-variable"; letter-spacing: 2.5px;
+    background-color: var(--GS01); border-radius: 25px; border-width: 1px; box-sizing: border-box;
+    width: 100px; height: 50px; color: var(--GS07);
+    transition: all 0.15s ease-in;
+}
+.btnWhite:hover,
+.btnBack:hover{
+    background-color: var(--GS07); border-color: transparent;
+    color: var(--GS01); cursor: pointer;
+}
+.btnRed{
+    font-family: "inter-variable"; letter-spacing: 2.5px;
+    height: 50px; color: var(--ES01); transition: all 0.15s ease-in;
+    background-color: transparent; border: 1px solid var(--ES01); box-sizing: border-box; border-radius: 25px;
+}
+.btnRed:hover{
+    background-color: var(--ES01); color: var(--GS01);
+}
+.btnBlue{
+    font-family: "inter-variable"; letter-spacing: 2.5px;
+    height: 50px; background-color: var(--BS01); color: var(--GS01);
+    transition: all 0.15s ease-in;
+}
+.btnBlue:hover{
+    background-color: var(--GS07);
+}
+.btnToggle:hover{
+    cursor: pointer;
+}
+.btnTrp{
+    font-family: "inter-variable"; letter-spacing: 2.5px;
+    background-color: transparent; border-radius: 25px; border-width: 1px; box-sizing: border-box;
+    width: 100px; height: 50px; color: var(--GS07);
+    transition: all 0.15s ease-in;
+}
+.btnTrp:hover{
+    background-color: var(--GS07); border-width: 0;
+    color: var(--GS01);
+}
+
+.btnSoldout{
+    font-family: "inter-variable"; letter-spacing: 2.5px;
+    background-color: var(--GS01); border: 1px solid var(--GS04); box-sizing: border-box;
+    height: 50px; color: var(--GS04);
+}
+
+.btnWarning{
+    width: 25px; text-indent: -9999px;
+    background: url("../images/ico_CEmark.png") no-repeat;
+}
+
+.tickerSale{color: var(--ES01);}
+
+a{color: var(--GS07);}

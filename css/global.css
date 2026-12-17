@@ -1,0 +1,421 @@
+html, body{
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    position: relative;
+}
+[id$='Panel']{
+    display: none;
+}
+[id$='Panel'].active{
+    display: block;
+}
+#searchFullPanel.active{
+    display: flex;
+}
+[id$='Popup']{
+    display: none;
+}
+[id$='Popup'].active{
+    display: block;
+}
+#itemDelPopup.active{
+    display: block;
+}
+header div nav ul > li ol{
+    display: none;
+}
+header div nav ul > li > button.active+ol{
+    display: block;
+}
+
+@media screen and (min-width: 1280px){
+    /* HEADER */
+    header{
+        position: fixed; z-index: 77; top: 0; left: 0; width: 100%; padding: 45px 0 50px;
+        background-color: transparent; transition: 0.25s ease-in;
+    }
+    header:hover,
+    header.active{background-color: #fff;}
+    header button:hover{cursor: pointer;}
+    header > div{
+        position: relative; width: 89.5%; margin: 0 auto;
+    }
+    header div h1{
+        position: absolute; left: 0; top: 0; z-index: 77;
+        width: 15%; max-width: 260px;
+    }
+    header div h1 a{display: block;}
+    header div h1 a img{width: 100%;}
+    header div nav{position: relative; width: 100%; text-align: center;}
+    header div nav ul{width: 70%; margin: 0 auto;}
+    header div nav ul > li{position: relative; display: inline-block;}
+    header div nav ul > li:not(:first-of-type){margin-left: 3.7%;}
+    header div nav ul > li > button{
+        height: 45px; box-sizing: border-box; border-bottom: 2px solid rgba(255,255,255,0);
+        transition: 0.2s ease-in;
+    }
+    header div nav ul > li > button:hover,
+    header div nav ul > li > button.active{
+        font-size: inherit; line-height: inherit;
+        border-bottom: 2px solid var(--GS07);
+    }
+    header div nav ul > li ol{
+        position: absolute;
+        width: 330px; top:45px; padding: 25px 15px 20px;
+        text-align: left; background-color: var(--GS01);
+    }
+    header div nav ul > li ol li.onlyMO{display: none;}
+    header div nav ul > li ol li:not(li.onlyMO){margin-top: 25px;}
+    header div nav ul > li ol li:not(:last-of-type){padding-left: 10px;}
+    header div nav ul > li ol li:not(:last-of-type) a{color: var(--GS04); transition: 0.15s ease-in;}
+    header div nav ul > li ol li:not(:last-of-type) a:hover,
+    header div nav ul > li ol li:not(:last-of-type) a.active{color: var(--GS07);}
+    header div nav ul > li ol li:last-of-type a{
+        position: relative; display: flex; align-items: center; justify-content: center;
+        width: 100%; height: 250px; letter-spacing: 2px;
+    }
+    header div nav ul > li ol li:last-of-type a::before{
+        width: 100%; height: 100%; content: "";
+        background: no-repeat center / 100%;
+        position: absolute; top: 0; left: 0; z-index: 0;
+        transition: 0.05s ease-in;
+    }
+    header div nav ul > li:nth-child(1) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_shopAll.png");}
+    header div nav ul > li:nth-child(2) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_home.png");}
+    header div nav ul > li:nth-child(3) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_food.png");}
+    header div nav ul > li:nth-child(4) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_toysGames.png");}
+    header div nav ul > li:nth-child(5) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_artsCrafts.png");}
+    header div nav ul > li:nth-child(6) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_partyGifts.png");}
+    header div nav ul > li:nth-child(7) ol li:last-of-type a::before{background-image: url("../images/bg_headerNav_schoolOffice.png");}
+    header div nav ul > li ol li:last-of-type:hover a::before{opacity: 0.5; background-size: 110%;}
+    header div nav ul > li ol li.onlyMO{display: none;}
+
+    header nav+div{
+        position: absolute; right: 0; top: 0; padding-top: 10px; width: 13%;
+        display: flex; align-items: center; justify-content: space-between;
+    }
+    header nav+div a,
+    header nav+div button{
+        height: 30px;
+        vertical-align: middle; text-indent: -9999px;
+        background: no-repeat center / contain;
+    }
+    header nav+div div{
+        width: 58%; display: flex; justify-content: space-between;
+    }
+    header nav+div div a,
+    header nav+div div button,
+    header nav+div button{min-width: 25px;}
+    header nav+div div a:nth-child(1){background-image: url("../images/ico_map.svg");}
+    header nav+div div button{background-image: url("../images/ico_search.svg");}
+    header nav+div div a:nth-child(3){background-image: url("../images/ico_my.svg");}
+    header nav+div > button:nth-of-type(1){background-image: url("../images/ico_heart.svg");}
+    header nav+div > button:nth-of-type(1).active{background-image: url("../images/ico_heart_hover.svg");}
+    header nav+div button:nth-of-type(2){background-image: url("../images/ico_bag.svg");}
+    header nav+div button:nth-of-type(2).active{background-image: url("../images/ico_bag_hover.svg");}
+    header nav+div button.mui{display: none;}
+
+    /* FNB - searchBar */
+    #searchFullPanel{
+        width: 100%; height: 100%;
+        position: fixed; z-index: 7777; top: 0; left: 0; justify-content: center; align-items: center;
+        background-color: var(--GS01);
+    }
+    #searchFullPanel.active{
+        animation: openSearch 0.75s cubic-bezier(0,1,.95,1);
+    }
+    @keyframes openSearch {
+        0%{
+            transform: translateY(-100%);
+        }
+        35%{
+            transform: translateY(0%);
+        }
+        60%{
+            transform: translateY(-4%);
+        }
+        70%{
+            transform: translateY(0%);
+        }
+        85%{
+            transform: translateY(-2%);
+        }
+        100%{
+            transform: translateY(0%);
+        }
+    }
+    #searchFullPanel.closed{
+        animation: closeSearch 0.5s ease-in;
+    }
+    @keyframes closeSearch {
+        0%{
+            transform: translateY(0%);
+        }
+        100%{
+            transform: translateY(-100%);
+        }
+        
+    }
+    #searchFullPanel button.btnClose{
+        width: 25px; height: 25px;
+        position: absolute; right: 50px; top: 50px; text-indent: -9999px;
+        background: url("../images/ico_close.svg") no-repeat center / contain;
+    }
+    #searchFullPanel button.btnClose:hover{cursor: pointer;}
+    #searchFullPanel input{
+        width: 550px; height: 80px; padding-right: 45px;
+        border: 0; border-bottom: 2px solid var(--GS07); box-sizing: border-box; outline: none;
+        background: url("../images/ico_enter.svg") no-repeat right center / 30px;
+    }
+    #searchFullPanel input::placeholder{color: var(--GS07);}
+
+    /* popUp - delete */
+    div#itemDelPopup{
+        display: none;
+        position: fixed; z-index: 777; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        width: 510px; padding: 80px 45px 40px; text-align: center;
+        border-radius: 20px; background-color: var(--GS01);
+    }
+    div#itemDelPopup button.btnClose{
+        width: 25px; height: 25px;
+        position: absolute; right: 20px; top: 20px; text-indent: -9999px;
+        background: url("../images/ico_close.svg") no-repeat center / contain;
+    }
+    div#itemDelPopup button.btnClose:hover{cursor: pointer;}
+    div#itemDelPopup p{margin-bottom: 35px;}
+    div#itemDelPopup input{width: 230px;}
+    div#itemDelPopup input:first-of-type{margin-right: 45px;}
+
+    /* SNB - wishList/myBag */
+    div[id$='SidePanel']{
+        position: fixed; z-index: 77; top: 0; right: 0;
+        width: 495px; height: 100%; padding: 50px 40px 0;
+        background-color: var(--GS01);
+        animation: openSide 0.75s cubic-bezier(0,1,.3,1);
+    }
+    @keyframes openSide {
+        0%{
+            transform: translateX(100%);
+        }
+        100%{
+            transform: translateX(0%);
+        }
+    }
+    div[id$='SidePanel'] h2{
+        background: no-repeat left top / 30px; padding-left: 45px;
+    }
+    div#wishSidePanel h2{background-image: url("../images/ico_heart_hover.svg");}
+    div#bagSidePanel h2{background-image: url("../images/ico_bag_hover.svg");}
+    div[id$='SidePanel'] button.btnClose{
+        width: 25px; height: 25px;
+        position: absolute; right: 40px; top: 50px; text-indent: -9999px;
+        background: url("../images/ico_close.svg") no-repeat center / contain;
+    }
+    div[id$='SidePanel'] button.btnClose:hover{cursor: pointer;}
+    div#wishSidePanel p{margin-top: 15px;}
+
+    /* wishList/myBag - empty */
+    div[id$='SidePanel'] div[class^='statusEmpty']{text-align: center;}
+    div#wishSidePanel div.statusEmptyWish{margin-top: 50px;}
+    div#bagSidePanel div.statusEmptyBag{margin-top: 130px;}
+    div#wishSidePanel div.statusEmptyWish p{margin-bottom: 80px;}
+    div[id$='SidePanel'] div[class^='statusEmpty'] h3{margin-bottom: 40px;}
+    div[id$='SidePanel'] ul.reccList li{
+        width: 100%; position: relative;
+        display: flex;
+    }
+    div[id$='SidePanel'] ul.reccList li:not(:first-of-type){margin-top: 30px;}
+    div[id$='SidePanel'] ul.reccList li img{width: 200px;}
+    div[id$='SidePanel'] ul.reccList li input[type="checkbox"]{display: none;}
+    div[id$='SidePanel'] ul.reccList li label{
+        padding: 40px 20px; text-align: left;
+        background: url("../images/ico_checkBox.svg") no-repeat left 20px bottom 50px / 32px;
+    }
+    div[id$='SidePanel'] ul.reccList li label:hover{cursor: pointer;}
+    div[id$='SidePanel'] ul.reccList li input[type="checkbox"]:checked+label{
+        background: url("../images/ico_checkBox_on.svg") no-repeat left 20px bottom 50px / 32px;
+    }
+    div[id$='SidePanel'] ul.reccList li label strong{display: block; padding-top: 10px;}
+    div[id$='SidePanel'] ul.reccList li input[type="button"]{
+        position: absolute; bottom: 40px; right: 20px;
+        width: 150px;
+    }
+
+    div#wishSidePanel > div:last-of-type{
+        padding: 55px 60px; width: 455px;
+        position: fixed; right: 0; bottom: 0;
+        display: flex; justify-content: space-between;
+        background-color: var(--IV01);
+    }
+    div#wishSidePanel > div:last-of-type input{width: 210px;}
+
+    div#bagSidePanel div.statusEmptyBag h3{margin-top: 110px;}
+    div#bagSidePanel div.statusEmptyBag div{
+        padding: 55px 60px;
+        position: fixed; width: 455px; right: 0; bottom: 0;
+        display: flex; justify-content: space-between;
+        background-color: var(--IV01);
+    }
+    div#bagSidePanel div.statusEmptyBag div input{width: 100%;}
+    div#bagSidePanel div.statusEmptyBag div input:hover{cursor: pointer;}
+    
+    /* wish-added */
+    div#wishSidePanel div.statusAddedWish{padding-top: 70px;}
+    div#bagSidePanel div.statusAddedBag{padding-top: 45px;}
+    div#wishSidePanel div.statusAddedWish ol{
+        width: 100%; height: 695px; overflow-y: auto;
+    }
+    div#bagSidePanel div.statusAddedBag ol{
+        width: 100%; height: 640px; overflow-y: auto;
+    }
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li{display: flex;}
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li:not(:first-of-type){margin-top: 30px;}
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li img{max-width: 200px;}
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li div{
+        position: relative; padding: 40px 20px; width: 100%;
+        word-break: break-all;
+    }
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li div strong{display: block; padding-top: 10px;}
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li div span{
+        position: absolute; left: 20px; bottom: 40px;
+    }
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li div span input[type="button"]{
+        width: 40px; height: 40px; border: 0; text-indent: -9999px;
+        background-color: transparent; background: no-repeat center / contain;
+    }
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li div span input[type="button"]:hover{cursor: pointer;}
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li div span input[type="button"]:first-of-type{
+        background-image: url("../images/ico_circlePlus.svg");
+    }
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li div span input[type="button"]:last-of-type{
+        background-image: url("../images/ico_circleMinus.svg");
+        opacity: 0.5; cursor: default;
+    }
+    /* ! reset.css 보여드리기. number 화살표 지운거 체크 */
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li div span input[type="number"]{
+        width: 50px; text-align: center;
+        border: 0;
+        font-family: "inter-variable"; font-size: 20px; line-height: 24px;
+    }
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li div button{
+        width: 20px; height: 25px;
+        position: absolute; right: 20px; bottom: 45px; text-indent: -9999px;
+        background: url("../images/ico_del.svg") no-repeat center / contain;
+        transition: 0.1s ease-in; opacity: 0.5;
+    }
+    div[id$='SidePanel'] div[class^='statusAdded'] ol li div button:hover{opacity: 1; cursor: pointer;}
+
+    div#bagSidePanel div.statusAddedBag form ol+div{
+        padding: 35px; min-height: 190px;
+        position: fixed; width: 505px; right: 0; bottom: 0;
+        display: flex; flex-direction: column;
+        background-color: var(--IV01);
+    }
+    div#bagSidePanel div.statusAddedBag form ol+div::after{
+        content: ""; display: block; clear: both;
+    }
+    div#bagSidePanel div.statusAddedBag form ol+div p{color: var(--GS04);}
+    div#bagSidePanel div.statusAddedBag form ol+div p strong{font-weight: 400; padding: 0 10px;}
+    div#bagSidePanel div.statusAddedBag form ol+div dl *{float: left;}
+    div#bagSidePanel div.statusAddedBag form ol+div dl dt{width: 25%; padding-top: 15px;}
+    div#bagSidePanel div.statusAddedBag form ol+div dl dd{width: 75%; padding-top: 15px;}
+    div#bagSidePanel div.statusAddedBag form ol+div b{
+        margin-top: 20px; color: var(--GS04); text-align: right;
+    }
+    div#bagSidePanel div.statusAddedBag form ol+div b span,
+    div#bagSidePanel div.statusAddedBag form ol+div b strong{color: var(--GS07);}
+    div#bagSidePanel div.statusAddedBag form ol+div b span{padding-right: 10px;}
+    div#bagSidePanel div.statusAddedBag form ol+div b strong{padding-left: 10px;}
+    div#bagSidePanel div.statusAddedBag form ol+div input[type='submit']{margin-top: 20px;}
+
+    /* pager */
+   .pager{position: relative; width: 47.5%; margin: 0 auto;}
+   .pager > a{
+        position: absolute; top: 0; text-indent: -9999px;
+        width: 40px; height: 40px; border-radius: 20px;
+    }
+   .pager > a.disablePager{opacity: 0.5;}
+   .pager > a:first-of-type{background: url("../images/ico_before.svg") no-repeat; left: 0;}
+   .pager > a:last-of-type{background: url("../images/ico_next.svg") no-repeat; right: 0;}
+   .pager ol{
+        padding-top: 10px;
+        width: 67.5%; margin: 0 auto; text-align: center;
+        white-space: nowrap; overflow: hidden;
+    }
+   .pager ol li{display: inline-block;}
+   .pager ol li:not(:first-child){margin-left: 6.5%;}
+   .pager ol li a{display: block; color: var(--GS04); transition-duration: 0.15s;}
+   .pager ol li a:hover,
+   .pager ol li a.active{color: var(--GS07);}
+
+   /* info pop-up */
+    .infoList li{
+        position: relative; height: 50px; padding: 15px 30px;
+        width: 100%; display: flex; flex-wrap: wrap; align-content: center;
+        border: 1px solid var(--GS04); box-sizing: border-box; border-radius: 25px;
+    }
+    .infoList li mark{
+        display: none;
+        position: absolute; left: 30px; top: 15px;
+        font-weight: inherit;
+        background-color: transparent; font-style: normal;
+    }
+    .infoList li label{
+        padding: 5px 10px 0 0; margin: 0;
+        color: var(--GS04); cursor: pointer;
+    }
+    .infoList li label+input{flex-grow: 1; padding-left: 10px; border:none;}
+    .infoList li label+input:focus{outline: none; border-left: 1px solid var(--GS07);}
+    .infoList li,
+    .infoList li label{transition-duration: 0.15s; transition-timing-function: ease-in;}
+    .infoList li:hover,
+    .infoList li:focus-within{border-color: var(--GS07);}
+    .infoList li:hover label,
+    .infoList li:focus-within label{color: var(--GS07);}
+
+    /* FOOTER */
+    footer{
+        background-color: var(--IV01);
+        margin-top: 110px; padding: 105px 100px 50px 100px;
+    }
+    footer::after{content: ""; display: block; clear: both;}
+    footer > *{float: left;}
+    footer > div:nth-child(1){width: 42.5%; display: flex;} 
+    footer ul{width: 21.5%; margin-left: 11.5%;}
+    footer ul+div{width: 19%; margin-left: 5.5%;}
+    footer div div:nth-child(1){width: 35.5%; text-align: center;}
+    footer div div:nth-child(2){width: 51%; margin-left: 13.5%;}
+    footer div div h2{width: 100%; margin-bottom: 25px;}
+    footer div div h2 img{max-width: 260px;}
+    footer div div a{display: inline-block; width: 11.5%;}
+    footer div div a img{max-width: 30px;}
+    footer div div a:not(:first-of-type){margin-left: 20px;}
+    footer div div h3{margin-bottom: 30px;}
+    footer div div p{margin-bottom: 105px;}
+    footer ul > li{float: left;}
+    footer ul > li:first-of-type{width: 30%; margin-right: 22.5%;}
+    footer ul > li:last-of-type{width: 47.5%;}
+    footer ul > li ol li:first-of-type{margin-top: 30px;}
+    footer ul > li ol li:not(:first-of-type){margin-top: 20px;}
+    footer ul > li ol li a{display: block;}
+    footer ul+div h3{margin-bottom: 30px;}
+    footer ul+div p{margin-bottom: 60px;}
+    footer ul+div form{position: relative;}
+    footer ul+div form input{
+        width: 100%; height: 50px;
+        padding-right: 15%; background-color: transparent;
+        border: 0; border-bottom: 2px solid #000; box-sizing: border-box; outline: none;
+    }
+    footer ul+div form input::placeholder{
+        font-family: "inter-variable"; font-size: 16px; color: #000;
+    }
+    footer ul+div form button{
+        position: absolute; top: 0; right: 0;
+        width: 50px; height: 50px; text-indent: -9999px;
+        background: url("../images/ico_enter.svg") no-repeat right / 40%;
+    }
+    footer ul+div form p{
+        display: none; margin-top: 10px;
+        text-align: right; font-size: 12px; line-height: 16px;
+    }
+}
